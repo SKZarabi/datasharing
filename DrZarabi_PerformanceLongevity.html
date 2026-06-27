@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Longevity — Dr. Samone Zarabi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/white.min.css">
+<style>
+  :root {
+    --deep:        #0D2B22;
+    --rich:        #0F6E56;
+    --bright:      #1D9E75;
+    --mid:         #9FE1CB;
+    --light:       #E1F5EE;
+    --red:         #C73A1A;
+    --red-light:   #FAECE7;
+    --navy:        #1A3A6B;
+    --navy-light:  #E8EEF7;
+    --amber:       #854F0B;
+    --amber-light: #FAEEDA;
+    --purple:      #5B2D8E;
+    --purple-light:#F2ECF9;
+    --off-white:   #FAF8F4;
+    --stone:       #F1EFE8;
+    --body-text:   #1A1A18;
+    --secondary:   #6B6960;
+    --border:      #E0DDD6;
+    --border-dark: rgba(255,255,255,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .reveal-viewport { background: var(--deep); }
+
+  .reveal { font-family: 'DM Sans', -apple-system, sans-serif; font-size: 24px; }
+
+  .reveal .slides { text-align: left; }
+
+  .reveal .slides section {
+    width: 100%;
+    height: 100%;
+    top: 0 !important;
+    left: 0 !important;
+    padding: 80px 100px;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Background types */
+  .slide-dark { background-color: var(--deep) !important; color: white; }
+  .slide-light { background-color: var(--off-white) !important; color: var(--body-text); }
+  .slide-stone { background-color: var(--stone) !important; color: var(--body-text); }
+
+  /* Greek meander band */
+  .meander-band {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='none'/%3E%3Cpath d='M4,4 L36,4 L36,20 L20,20 L20,12 L28,12 L28,28 L4,28 L4,4' fill='none' stroke='%231D9E75' stroke-width='3' opacity='0.6'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 40px 40px;
+    opacity: 0.10;
+    pointer-events: none;
+  }
+  .meander-band-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='none'/%3E%3Cpath d='M4,4 L36,4 L36,20 L20,20 L20,12 L28,12 L28,28 L4,28 L4,4' fill='none' stroke='%231D9E75' stroke-width='3' opacity='0.6'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 40px 40px;
+    opacity: 0.10;
+    pointer-events: none;
+  }
+
+  /* Ghost numerals */
+  .ghost-numeral {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 400px;
+    font-weight: 700;
+    color: #1D9E75;
+    opacity: 0.05;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Typography helpers */
+  .label-small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .serif-hero {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .serif-italic {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+  }
+
+  .body-text {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  .body-light {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  /* Thin rule */
+  .thin-rule {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px auto;
+  }
+  .thin-rule-dark {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin: 40px auto;
+    width: 200px;
+  }
+
+  /* Content container */
+  .content-wrap {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Stat card layout */
+  .stat-layout {
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+    width: 100%;
+    flex: 1;
+  }
+  .stat-left {
+    flex: 0 0 35%;
+  }
+  .stat-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 120px;
+    line-height: 1;
+    display: block;
+  }
+  .stat-unit {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 48px;
+    font-weight: 400;
+    display: block;
+    margin-top: 4px;
+  }
+  .stat-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--body-text);
+    margin-top: 16px;
+    line-height: 1.3;
+  }
+  .accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+  }
+
+  /* Citation */
+  .citation {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--secondary);
+    font-style: italic;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 0.5px solid var(--border);
+  }
+  .citation-dark {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(159,225,203,0.5);
+    font-style: italic;
+  }
+
+  /* Badge */
+  .badge {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--red-light);
+    color: var(--red);
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+
+  /* Slide 01 — Title */
+  #slide-01 .byline {
+    position: absolute;
+    bottom: 80px;
+    right: 100px;
+    text-align: right;
+  }
+
+  /* Slide 04 — Three rows */
+  .level-row {
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border-left: 4px solid;
+  }
+
+  /* Table styles */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+  }
+  .data-table th {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .data-table td {
+    padding: 12px 16px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .data-table tr:nth-child(even) td { background: white; }
+  .data-table tr:nth-child(odd) td { background: var(--stone); }
+  .val-before { color: var(--red); font-weight: 600; }
+  .val-after { color: var(--rich); font-weight: 600; }
+
+  /* Civilisation slides — dark left sidebar */
+  .civ-layout {
+    display: flex;
+    width: calc(100% + 200px);
+    margin-left: -100px;
+    margin-right: -100px;
+    height: calc(100% + 160px);
+    margin-top: -80px;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .civ-left {
+    flex: 0 0 30%;
+    background: var(--deep);
+    padding: 80px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+  .civ-right {
+    flex: 1;
+    background: var(--off-white);
+    padding: 70px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .civ-fact {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 21px;
+    font-weight: 400;
+    color: var(--body-text);
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .civ-survived {
+    background: var(--light);
+    padding: 16px 24px;
+    margin-top: 20px;
+  }
+  .civ-survived span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--rich);
+  }
+  .civ-quote {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--rich);
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+
+  /* Killer slides */
+  .killer-border {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 8px;
+    height: 100%;
+    background: var(--red);
+  }
+  .killer-content {
+    padding-left: 40px;
+  }
+
+  /* Slide 27 — two column */
+  .two-col {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+    width: 100%;
+  }
+  .two-col-left, .two-col-right {
+    flex: 1;
+  }
+  .col-divider {
+    width: 1px;
+    background: var(--border);
+    align-self: stretch;
+    flex-shrink: 0;
+  }
+
+  /* Section openers — centred content */
+  .section-opener-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    height: 100%;
+    gap: 0;
+  }
+
+  /* Convergence slide columns */
+  .three-col {
+    display: flex;
+    gap: 0;
+    width: 100%;
+    margin-bottom: 48px;
+  }
+  .three-col-item {
+    flex: 1;
+    text-align: center;
+    padding: 0 40px;
+  }
+  .three-col-item:not(:last-child) {
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* Slide 32 — five words */
+  .five-words {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 0;
+  }
+  .five-words .word {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 80px;
+    line-height: 1.1;
+  }
+
+  /* Count-up targets */
+  .countup { display: inline; }
+
+  /* Slide 19 — danger top border */
+  .danger-top-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--red);
+  }
+
+  /* Reveal overrides */
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4 { text-transform: none; }
+  .reveal p { margin: 0; }
+  .reveal blockquote { background: none; border: none; box-shadow: none; padding: 0; }
+
+  /* Ensure slides are full height */
+  .reveal .slides > section {
+    height: 100vh;
+    max-height: 100%;
+  }
+
+  /* Strikethrough */
+  .strike { text-decoration: line-through; }
+
+  /* Print PDF adjustments */
+  @media print {
+    .reveal .slides section {
+      page-break-after: always;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================================ -->
+<!-- SLIDE 01 — TITLE -->
+<!-- ============================================================ -->
+<section class="slide-dark" id="slide-01">
+  <div class="meander-band"></div>
+  <div style="max-width:900px;">
+    <p class="label-small" style="color:var(--mid); margin-bottom:24px;">BNI LEADERSHIP DAY &nbsp;·&nbsp; AMARONDA RESORT &amp; SPA &nbsp;·&nbsp; 4 ΙΟΥΛΙΟΥ 2025</p>
+    <h1 class="serif-hero" style="font-size:88px; color:white; line-height:1.1; margin-bottom:20px;">Performance Longevity</h1>
+    <p class="serif-italic" style="font-size:52px; color:var(--bright); line-height:1.2; margin-bottom:40px;">Τι σημαίνει να επενδύεις στην υγεία σου<br>ως ηγέτης που παραμένει στον χρόνο.</p>
+    <p class="body-light" style="font-size:22px; color:var(--mid); line-height:1.6;">Γιατί η μακροπρόθεσμη απόδοση ξεκινά<br>πάντα από τη σωστή διάγνωση.</p>
+  </div>
+  <div class="byline">
+    <p style="font-family:'DM Sans',sans-serif; font-weight:500; font-size:18px; color:white;">Dr. Samone Zarabi</p>
+    <p class="body-light" style="font-size:16px; color:var(--mid);">Medicine &amp; Longevity &nbsp;·&nbsp; L.I.F.E. by Dr. Zarabi</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 0:00–0:30
+    ΣΚΡΙΠΤ: Είσοδος σε σιωπή. Πέντε πλήρη δευτερόλεπτα πριν μιλήσετε. Αρχή: «Θέλω να σας πω για έναν ασθενή μου.»
+    ΚΑΤΕΥΘΥΝΣΗ: Σταθείτε ήσυχα. Μη γεμίζετε τη σιωπή.
+    ΠΡΟΟΡΙΣΜΟΣ: Το κοινό να είναι απόλυτα ήσυχο και σε εγρήγορση.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 02 — SECTION OPENER: THE PATIENT -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="meander-band"></div>
+  <div class="ghost-numeral">I</div>
+  <div class="section-opener-content">
+    <p class="label-small" style="color:var(--mid); margin-bottom:20px;">ΕΝΟΤΗΤΑ 1 &nbsp;·&nbsp; 0:00 – 8:00</p>
+    <h2 class="serif-hero" style="font-size:72px; color:white; line-height:1.1; margin-bottom:24px;">Ο Ασθενής που<br>Άλλαξε Τα Πάντα</h2>
+    <p class="body-light" style="font-size:24px; color:var(--mid);">Μια αληθινή κλινική ιστορία.<br>Τρία επίπεδα. Τρεις μήνες.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 0:30–1:00
+    ΣΚΡΙΠΤ: Η σεκάνς ενότητας. Προχωρήστε αμέσως.
+    ΚΑΤΕΥΘΥΝΣΗ: Τόνος ήρεμος, αφηγηματικός.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό σε προσδοκία.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 03 — ALEXIS: THE DISMISSAL -->
+<!-- ============================================================ -->
+<section class="slide-light">
+  <div style="display:flex; gap:80px; align-items:flex-start; height:100%; padding-top:20px;">
+    <div style="flex:0 0 42%;">
+      <p class="serif-italic" style="font-size:36px; color:var(--rich); line-height:1.5;">&quot;Ιδιοκτήτης τεσσάρων<br>επιχειρήσεων.<br>Εξαντλημένος με τρόπο<br>που ο ύπνος δεν διόρθωνε.&quot;</p>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:16px; padding-top:8px;">
+      <p class="body-text" style="font-size:24px; color:var(--body-text); line-height:1.7;">Δύο χρόνια συμπτωμάτων.<br>Κόπωση που δεν περνούσε.<br>Μηδενική λίμπιντο.<br>Νοητική ομίχλη.<br>Ζωή χωρίς νόημα.</p>
+      <p class="body-text" style="font-size:20px; color:var(--secondary); margin-top:8px;">Γιατρός μετά γιατρό:<br>&quot;Είσαι καλά.&quot;</p>
+    </div>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 1:00–3:00
+    ΣΚΡΙΠΤ: «Ιδιοκτήτης τεσσάρων επιχειρήσεων. Είχε τα πάντα. Και ήταν άδειος.»
+    ΚΑΤΕΥΘΥΝΣΗ: Αφηγηματικό, αργό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να αναγνωρίζει τον Αλέξη σε κάποιον που ξέρει — ή στον εαυτό του.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 04 — THREE-LAYER DIAGNOSIS -->
+<!-- ============================================================ -->
+<section class="slide-light">
+  <h2 style="font-family:'DM Sans',sans-serif; font-size:32px; font-weight:600; color:var(--body-text); margin-bottom:8px;">Τρία επίπεδα. Μία εικόνα.</h2>
+  <div style="margin-top:36px; display:flex; flex-direction:column; gap:16px; flex:1;">
+    <div class="level-row" style="border-color:var(--red); background:rgba(250,236,231,0.4);">
+      <p class="label-small" style="color:var(--red); margin-bottom:10px;">ΕΠΙΠΕΔΟ 1 — ΣΩΜΑ</p>
+      <p style="font-family:'DM Sans',sans-serif; font-size:22px; font-weight:500; color:var(--body-text);">Μεταβολικό χάος &nbsp;·&nbsp; Συστηματική φλεγμονή &nbsp;·&nbsp; Αντίσταση στην ινσουλίνη</p>
+    </div>
+    <div class="level-row" style="border-color:var(--navy); background:rgba(232,238,247,0.4);">
+      <p class="label-small" style="color:var(--navy); margin-bottom:10px;">ΕΠΙΠΕΔΟ 2 — ΝΟΥΣ</p>
+      <p style="font-family:'DM Sans',sans-serif; font-size:22px; font-weight:500; color:var(--body-text);">Ορμονική κατάρρευση &nbsp;·&nbsp; Νοητική ομίχλη &nbsp;·&nbsp; Συναισθηματική απουσία</p>
+    </div>
+    <div class="level-row" style="border-color:var(--rich); background:rgba(225,245,238,0.4);">
+      <p class="label-small" style="color:var(--rich); margin-bottom:10px;">ΕΠΙΠΕΔΟ 3 — ΨΥΧΗ</p>
+      <p style="font-family:'DM Sans',sans-serif; font-size:22px; font-weight:500; color:var(--body-text);">Απομόνωση &nbsp;·&nbsp; Έλλειψη νοήματος &nbsp;·&nbsp; Κάθε σχέση ως συναλλαγή</p>
+    </div>
+  </div>
+  <hr class="thin-rule" style="margin:28px 0 20px; width:100%;">
+  <p class="serif-italic" style="font-size:20px; color:var(--secondary); line-height:1.55;">&quot;Καμία εξέταση αίματος δεν μετράει το τρίτο επίπεδο.<br>Αλλά κάθε γιατρός που ακούει θα το βρει.&quot;</p>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 3:00–5:00
+    ΣΚΡΙΠΤ: «Τρία επίπεδα. Και κανείς δεν είδε ολόκληρη την εικόνα.»
+    ΚΑΤΕΥΘΥΝΣΗ: Δείξτε τα επίπεδα ένα-ένα. Παύση σε κάθε ένα.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να κατανοεί ότι η αδύναμη υγεία είναι πολυεπίπεδη.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 05 — LAB DATA -->
+<!-- ============================================================ -->
+<section class="slide-stone">
+  <h2 style="font-family:'DM Sans',sans-serif; font-size:32px; font-weight:600; color:var(--body-text); margin-bottom:6px;">Τι έδειχναν οι εξετάσεις</h2>
+  <p style="font-family:'DM Sans',sans-serif; font-size:22px; font-weight:300; color:var(--secondary); margin-bottom:32px;">Πριν και μετά το πρωτόκολλο — 3 μήνες</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Εξέταση</th>
+        <th>Πριν</th>
+        <th>Μετά</th>
+        <th>Φυσιολογικό</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>HOMA-IR (Αντίσταση Ινσουλίνης)</td>
+        <td class="val-before">3.1 ⚠</td>
+        <td class="val-after">1.03 ✓</td>
+        <td>0.7–2.0</td>
+      </tr>
+      <tr>
+        <td>Τεστοστερόνη Ολική</td>
+        <td class="val-before">195 ng/dL ⚠</td>
+        <td class="val-after">378 ng/dL ✓</td>
+        <td>241–827</td>
+      </tr>
+      <tr>
+        <td>Προλακτίνη</td>
+        <td class="val-before">25.4 ⚠</td>
+        <td class="val-after">14.08 ✓</td>
+        <td>4.04–17 ng/ml</td>
+      </tr>
+      <tr>
+        <td>Βιταμίνη D</td>
+        <td class="val-before">28.9 ⚠</td>
+        <td class="val-after">42.5 ✓</td>
+        <td>14–60 ng/ml</td>
+      </tr>
+      <tr>
+        <td>Τριγλυκερίδια</td>
+        <td>145</td>
+        <td class="val-after">92 ✓</td>
+        <td>&lt;150</td>
+      </tr>
+      <tr>
+        <td>HDL Χοληστερόλη</td>
+        <td class="val-before">31 ⚠</td>
+        <td>33 ↑</td>
+        <td>&gt;40</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-family:'DM Sans',sans-serif; font-size:16px; font-weight:300; color:var(--secondary); font-style:italic; text-align:right; margin-top:20px;">Δεδομένα ανωνυμοποιημένα &nbsp;·&nbsp; Πρωτόκολλο Δρ. Ζαράμπι 2025–2026</p>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 5:00–6:30
+    ΣΚΡΙΠΤ: «Κοιτάξτε αυτούς τους αριθμούς. Τρεις μήνες. Ίδιος άνθρωπος. Εντελώς διαφορετική βιολογία.»
+    ΚΑΤΕΥΘΥΝΣΗ: Αφήστε τους αριθμούς να μιλήσουν. Μην τους σχολιάσετε υπερβολικά.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να βλέπει ότι η αλλαγή είναι μετρήσιμη.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 06 — THE TRANSFORMATION -->
+<!-- ============================================================ -->
+<section class="slide-light">
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <p class="label-small" style="color:var(--rich); margin-bottom:24px;">3 ΜΗΝΕΣ ΜΕΤΑ</p>
+    <blockquote class="serif-italic" style="font-size:52px; color:var(--deep); line-height:1.3; max-width:800px;">«Άρχισε να χορεύει.<br>Άρχισε να ακούει.<br>Βρήκε κάτι πέρα από<br>τον ισολογισμό.»</blockquote>
+    <hr style="border:none; border-top:1px solid var(--border); width:80px; margin:40px auto;">
+    <p class="body-text" style="font-size:24px; color:var(--secondary); max-width:700px; line-height:1.7;">Και μετά ζήτησε να δω τους υπαλλήλους του.<br>Όχι γιατί ήταν γενναιόδωρος.<br>Γιατί κατάλαβε ότι οι άνθρωποί του ήταν ο Αλέξης.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 6:30–8:00
+    ΣΚΡΙΠΤ: «Αυτή ήταν η πραγματική μεταμόρφωση.» Παύση τεσσάρων δευτερολέπτων. Μη γεμίσεις τη σιωπή.
+    ΚΑΤΕΥΘΥΝΣΗ: Αφήστε την παύση να γίνει εντελώς. Μην βιαστείτε.
+    ΠΡΟΟΡΙΣΜΟΣ: Συναισθηματική σύνδεση με την ιστορία.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 07 — SECTION OPENER: THE SCIENCE -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="meander-band"></div>
+  <div class="ghost-numeral">II</div>
+  <div class="section-opener-content">
+    <p class="label-small" style="color:var(--mid); margin-bottom:20px;">ΕΝΟΤΗΤΑ 2 &nbsp;·&nbsp; 8:00 – 13:00</p>
+    <h2 class="serif-hero" style="font-size:72px; color:white; line-height:1.1; margin-bottom:24px;">Η Σκηνή του<br>Εγκλήματος</h2>
+    <p class="body-light" style="font-size:24px; color:var(--mid);">Πέντε γεγονότα. Δομικά, βιολογικά, μετρήσιμα.<br>Αυτή τη στιγμή. Σε αυτή την αίθουσα.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 8:00–8:30
+    ΣΚΡΙΠΤ: Αλλαγή τόνου. Πιο εντατικός. «Τώρα θα σας δείξω τα αποδεικτικά στοιχεία.»
+    ΚΑΤΕΥΘΥΝΣΗ: Βήμα μπροστά. Οπτική επαφή.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό σε εγρήγορση.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 08 — SLEEP STAT -->
+<!-- ============================================================ -->
+<section class="slide-stone" data-stat="17" data-stat-type="number">
+  <div class="accent-bar" style="background:var(--red);"></div>
+  <div style="padding-top:40px; height:100%; display:flex; flex-direction:column;">
+    <div class="stat-layout" style="flex:1;">
+      <div class="stat-left">
+        <span class="stat-number countup-target" style="color:var(--red);" data-target="17">0</span>
+        <span class="stat-unit" style="color:var(--red);">ώρες</span>
+        <p class="stat-label">Άγρυπνος = νομικά επηρεασμένος</p>
+      </div>
+      <div class="stat-right">
+        <p class="body-text" style="font-size:24px; color:var(--body-text); line-height:1.7; max-width:600px;">Μετά από 17 ώρες εγρήγορσης, η γνωστική απόδοση ισοδυναμεί με αλκοόλ στο αίμα 0,05% — το νόμιμο όριο στην Ελλάδα. Μετά από 24 ώρες: 0,10%. Και δεν το νιώθεις. Ακριβώς όπως το αλκοόλ.</p>
+        <p class="citation">Williamson &amp; Feyer, Occup. Environ. Med. (2000) &nbsp;·&nbsp; Harvard Medical School</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 8:30–9:30
+    ΣΚΡΙΠΤ: «Δεκαεπτά ώρες. Ίδιο με να οδηγείς μεθυσμένος. Και κανείς δεν σας σταματά στην πόρτα.»
+    ΚΑΤΕΥΘΥΝΣΗ: Αργό. Αφήστε τον αριθμό να μείνει στον αέρα.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να συνειδητοποιεί τον ύπνο ως ασφάλεια, όχι πολυτέλεια.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 09 — BRAIN STAT -->
+<!-- ============================================================ -->
+<section class="slide-stone" data-stat="-14" data-stat-type="percent">
+  <div class="accent-bar" style="background:var(--navy);"></div>
+  <div style="padding-top:40px; height:100%; display:flex; flex-direction:column;">
+    <div class="stat-layout" style="flex:1;">
+      <div class="stat-left">
+        <span class="stat-number" style="color:var(--navy);">−<span class="countup-target" data-target="14">0</span>%</span>
+        <p class="stat-label" style="margin-top:16px;">Μείωση όγκου ιππόκαμπου από χρόνιο στρες</p>
+      </div>
+      <div class="stat-right">
+        <p class="body-text" style="font-size:24px; color:var(--body-text); line-height:1.7; max-width:600px;">Το χρόνιο στρες συρρικνώνει φυσικά τον ιππόκαμπο — ορατό σε αξονική τομογραφία. Ο ιππόκαμπος διέπει τη μνήμη, τη μάθηση και τη συναισθηματική ρύθμιση. Δεν είναι μεταφορά. Είναι δομική βλάβη.</p>
+        <p class="citation">Sapolsky, Stanford &nbsp;·&nbsp; Bremner, Yale &nbsp;·&nbsp; McEwen, Rockefeller Univ. &nbsp;·&nbsp; NPOA Journal (2024)</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 9:30–10:30
+    ΣΚΡΙΠΤ: «Δεκατέσσερα τοις εκατό. Ορατό σε αξονική. Αυτό δεν είναι burn-out. Είναι τραύμα.»
+    ΚΑΤΕΥΘΥΝΣΗ: Σοβαρό. Ενδεχομένως κάποιοι στο κοινό αισθάνονται ότι αυτό τους αφορά.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να παίρνει τη δομική βλάβη ως πραγματική βιολογία.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 10 — LONELINESS STAT -->
+<!-- ============================================================ -->
+<section class="slide-stone" data-stat="50" data-stat-type="percent-plus">
+  <div class="accent-bar" style="background:var(--rich);"></div>
+  <div style="padding-top:40px; height:100%; display:flex; flex-direction:column;">
+    <div class="stat-layout" style="flex:1;">
+      <div class="stat-left">
+        <span class="stat-number" style="color:var(--rich);">+<span class="countup-target" data-target="50">0</span>%</span>
+        <p class="stat-label" style="margin-top:16px;">Αύξηση κινδύνου πρόωρου θανάτου από κοινωνική αποσύνδεση</p>
+      </div>
+      <div class="stat-right">
+        <p class="body-text" style="font-size:24px; color:var(--body-text); line-height:1.7; max-width:600px;">Ισοδύναμο με κάπνισμα 15 τσιγάρων την ημέρα. Αυξάνει τον κίνδυνο εμφράγματος κατά 29% και εγκεφαλικού κατά 32%. Μπορείς να έχεις 5.000 επαφές στο LinkedIn και να πεθαίνεις βιολογικά από απομόνωση.</p>
+        <p class="citation">Holt-Lunstad et al., PLOS Medicine (2010) &nbsp;·&nbsp; US Surgeon General Advisory (2023)</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 10:30–11:15
+    ΣΚΡΙΠΤ: «Πενήντα τοις εκατό. Όχι λυπούμαστε. Θνητότητα. Βιολογικός παράγοντας κινδύνου.»
+    ΚΑΤΕΥΘΥΝΣΗ: Ήρεμο αλλά επιτακτικό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να επανεξετάζει τι σημαίνει «σύνδεση».
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 11 — TELOMERE STAT -->
+<!-- ============================================================ -->
+<section class="slide-stone" data-stat="17" data-stat-type="years">
+  <div class="accent-bar" style="background:var(--amber);"></div>
+  <div style="padding-top:40px; height:100%; display:flex; flex-direction:column;">
+    <div class="stat-layout" style="flex:1;">
+      <div class="stat-left">
+        <span class="stat-number countup-target" style="color:var(--amber);" data-target="17">0</span>
+        <span class="stat-unit" style="color:var(--amber);">χρόνια</span>
+        <p class="stat-label" style="margin-top:16px;">Βιολογική γήρανση από χρόνιο στρες — μετρημένη στα χρωμοσώματα</p>
+      </div>
+      <div class="stat-right">
+        <p class="body-text" style="font-size:24px; color:var(--body-text); line-height:1.7; max-width:600px;">Έρευνα βραβευμένη με Νόμπελ: άτομα με υψηλό στρες είχαν τελομερή βιολογικά ισοδύναμα με κάποιον 9–17 χρόνια γηραιότερο. Το διαβατήριό σας λέει μια ηλικία. Τα χρωμοσώματά σας μπορεί να λένε άλλη.</p>
+        <p class="citation">Epel &amp; Blackburn et al., PNAS (2004) &nbsp;·&nbsp; Nobel Prize in Physiology or Medicine (2009) &nbsp;·&nbsp; Finnish Health 2000 Study</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 11:15–12:00
+    ΣΚΡΙΠΤ: «Δεκαεπτά χρόνια παλαιότερος στα χρωμοσώματα. Νόμπελ. Όχι wellness blog.»
+    ΚΑΤΕΥΘΥΝΣΗ: Αυθεντική επιστήμη. Μην υπεραπλουστεύσετε.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να συνδέει την ψυχολογία με τη βιολογία.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 12 — DECISION FATIGUE STAT -->
+<!-- ============================================================ -->
+<section class="slide-stone">
+  <div class="accent-bar" style="background:var(--purple);"></div>
+  <div style="padding-top:40px; height:100%; display:flex; flex-direction:column;">
+    <div class="stat-layout" style="flex:1;">
+      <div class="stat-left">
+        <span class="stat-number" style="color:var(--purple); font-size:80px; line-height:1;"><span class="countup-target" data-target="65">0</span>%→0%</span>
+        <p class="stat-label" style="margin-top:16px;">Αποφάσεις για αναστολή ποινής: πρωί έναντι πριν το μεσημεριανό</p>
+      </div>
+      <div class="stat-right">
+        <p class="body-text" style="font-size:24px; color:var(--body-text); line-height:1.7; max-width:600px;">Ισραηλινοί δικαστές. 1.112 αποφάσεις. Ίδιος δικαστής, ίδιος νόμος, ίδια εκπαίδευση — εντελώς διαφορετικά αποτελέσματα βάσει μόνο γνωστικής εξάντλησης εκείνη τη στιγμή.</p>
+        <p class="citation">Danziger, Levav &amp; Avnaim-Pesso, PNAS (2011)</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 12:00–13:00
+    ΣΚΡΙΠΤ: «Εξήντα πέντε τοις εκατό πρωί. Μηδέν πριν το μεσημέρι. Ίδιος δικαστής. Ίδιος νόμος. Διαφορετική βιολογία.»
+    ΚΑΤΕΥΘΥΝΣΗ: Αφήστε τον αριθμό να εγκατασταθεί.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να αναγνωρίζει τις δικές του κακές αποφάσεις που πάρθηκαν εξαντλημένο.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 13 — THE BRIDGE -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="meander-band"></div>
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <p class="serif-italic" style="font-size:52px; color:white; line-height:1.4; margin-bottom:8px;">«Αυτό δεν είναι διάλεξη ευεξίας.»</p>
+    <p class="serif-italic" style="font-size:52px; color:var(--bright); line-height:1.4; margin-bottom:48px;">«Αυτή είναι σκηνή εγκλήματος.»</p>
+    <p class="body-light" style="font-size:24px; color:var(--mid); margin-bottom:32px;">Και τα αποδεικτικά στοιχεία ήταν κατανοητά<br>τρεις χιλιάδες χρόνια πριν.</p>
+    <p class="body-text" style="font-size:20px; color:rgba(159,225,203,0.6); font-style:italic;">Λοιπόν. Γυρνάμε στην Αθήνα.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 13:00–14:00
+    ΣΚΡΙΠΤ: «Πέντε αποδεικτικά στοιχεία. Και τα ήξεραν ήδη. Πριν από χιλιετίες.»
+    ΚΑΤΕΥΘΥΝΣΗ: Αλλαγή ρυθμού. Πιο αργό, πιο φιλοσοφικό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να είναι περίεργο για την αρχαία σύνδεση.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 14 — SECTION OPENER: ANCIENT WISDOM -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="meander-band"></div>
+  <div class="ghost-numeral">III</div>
+  <div class="section-opener-content">
+    <p class="label-small" style="color:var(--mid); margin-bottom:20px;">ΕΝΟΤΗΤΑ 3 &nbsp;·&nbsp; 13:00 – 22:00</p>
+    <h2 class="serif-hero" style="font-size:72px; color:white; line-height:1.1; margin-bottom:24px;">Το Ήξεραν Ήδη</h2>
+    <p class="body-light" style="font-size:24px; color:var(--mid);">Τρεις πολιτισμοί. Ίδια απάντηση.<br>Αντιστοιχισμένοι στα τρία επίπεδα του Αλέξη.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 14:00–14:30
+    ΣΚΡΙΠΤ: «Τρεις πολιτισμοί. Χιλιάδες χιλιόμετρα απόσταση. Ίδια απάντηση.»
+    ΚΑΤΕΥΘΥΝΣΗ: Ανυπόμονο, έμπνευστο.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό σε προσμονή.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 15 — CIVILISATION: GREECE -->
+<!-- ============================================================ -->
+<section class="slide-light" style="padding:0 !important;">
+  <div class="civ-layout">
+    <div class="civ-left">
+      <p class="label-small" style="color:var(--mid); font-size:12px;">ΑΡΧΑΙΑ ΕΛΛΑΔΑ &nbsp;·&nbsp; 500–300 π.Χ.</p>
+      <p class="serif-italic" style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-size:52px; color:white; line-height:1.1; font-style:italic;">Σωφροσύνη</p>
+      <p class="body-light" style="font-size:16px; color:var(--mid); font-style:italic;">&quot;η αρμονία σώματος, νου και ψυχής&quot;</p>
+      <p class="body-light" style="font-size:15px; color:rgba(159,225,203,0.7); margin-top:16px;">Σωκράτης &nbsp;·&nbsp; Ιπποκράτης &nbsp;·&nbsp; Αριστοτέλης</p>
+    </div>
+    <div class="civ-right">
+      <div>
+        <p class="civ-fact">— Περπατούσε ξυπόλητος, καθημερινά, σε κάθε καιρό</p>
+        <p class="civ-fact">— Μία απλή, τοπική, μη επεξεργασμένη γεύση ημερησίως</p>
+        <p class="civ-fact">— Βαθιά σύνδεση μέσω δομημένου διαλόγου — το συμπόσιο</p>
+        <p class="civ-fact">— Καθημερινή αυτοεξέταση — η εξεταζόμενη ζωή</p>
+      </div>
+      <div>
+        <div class="civ-survived">
+          <span>Μεσογειακή διατροφή &nbsp;·&nbsp; Περίπατος ως ιατρική &nbsp;·&nbsp; Τελετουργία σύνδεσης</span>
+        </div>
+        <p class="civ-quote">&quot;Η ευδαιμονία είναι η ενέργεια της ψυχής σύμφωνα με την αρετή.&quot; — Αριστοτέλης</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 14:30–16:30
+    ΣΚΡΙΠΤ: «Ο Σωκράτης περπατούσε ξυπόλητος. Κάθε μέρα. Δεν ήταν quirky. Ήταν ιατρική.»
+    ΚΑΤΕΥΘΥΝΣΗ: Εικαστικό, αναφορικό. Αφήστε τα γεγονότα να μιλήσουν.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να συνδέει αρχαία πρακτική με σύγχρονη επιστήμη.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 16 — CIVILISATION: ROME -->
+<!-- ============================================================ -->
+<section class="slide-light" style="padding:0 !important;">
+  <div class="civ-layout">
+    <div class="civ-left">
+      <p class="label-small" style="color:var(--mid); font-size:12px;">ΑΡΧΑΙΑ ΡΩΜΗ &nbsp;·&nbsp; 100–180 μ.Χ.</p>
+      <p class="serif-italic" style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-size:52px; color:white; line-height:1.1; font-style:italic;">Memento<br>Mori</p>
+      <p class="body-light" style="font-size:16px; color:var(--mid); font-style:italic;">&quot;θυμήσου ότι θα πεθάνεις&quot;</p>
+      <p class="body-light" style="font-size:15px; color:rgba(159,225,203,0.7); margin-top:16px;">Μάρκος Αυρήλιος &nbsp;·&nbsp; Σενέκας &nbsp;·&nbsp; Επίκτητος</p>
+    </div>
+    <div class="civ-right">
+      <div>
+        <p class="civ-fact">— Έγραφε στο ημερολόγιό του κάθε πρωί πριν από οποιαδήποτε απόφαση</p>
+        <p class="civ-fact">— Εθελοντική δυσφορία: κρύα μπάνια, σκληρό κρεβάτι, απλές μερίδες</p>
+        <p class="civ-fact">— Ανέθετε την καθημερινή ανασκόπηση της δικής του συμπεριφοράς — όχι του κόσμου</p>
+        <p class="civ-fact">— Αποδεχόταν τη θνητότητα ημερησίως — ως αποσαφήνιση, όχι ως φόβο</p>
+      </div>
+      <div>
+        <div class="civ-survived">
+          <span>Ημερολόγιο &nbsp;·&nbsp; Στωική CBT &nbsp;·&nbsp; Ψυχρή έκθεση &nbsp;·&nbsp; Ενσυνείδητη θνητότητα</span>
+        </div>
+        <p class="civ-quote">&quot;Δεν είναι ότι έχουμε λίγο χρόνο να ζήσουμε, αλλά ότι σπαταλάμε πολύ από αυτόν.&quot; — Σενέκας</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 16:30–18:30
+    ΣΚΡΙΠΤ: «Ο Μάρκος Αυρήλιος. Αυτοκράτορας. Έγραφε κάθε πρωί. Για να θυμάται ότι θα πεθάνει. Ως ξεκαθάρισμα.»
+    ΚΑΤΕΥΘΥΝΣΗ: Σοβαρό αλλά μη ζοφερό. Ελπιδοφόρο.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να βλέπει memento mori ως εργαλείο απόδοσης, όχι κατήφεια.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 17 — CIVILISATION: CHINA -->
+<!-- ============================================================ -->
+<section class="slide-light" style="padding:0 !important;">
+  <div class="civ-layout">
+    <div class="civ-left">
+      <p class="label-small" style="color:var(--mid); font-size:12px;">ΑΡΧΑΙΑ ΚΙΝΑ &nbsp;·&nbsp; 500 π.Χ. – 200 μ.Χ.</p>
+      <p class="serif-italic" style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-size:48px; color:white; line-height:1.1; font-style:italic;">養生<br>Yǎngshēng</p>
+      <p class="body-light" style="font-size:16px; color:var(--mid); font-style:italic;">&quot;καλλιέργεια της ζωτικότητας&quot;</p>
+      <p class="body-light" style="font-size:15px; color:rgba(159,225,203,0.7); margin-top:16px;">Κομφούκιος &nbsp;·&nbsp; Λαότσε &nbsp;·&nbsp; Huangdi Neijing</p>
+    </div>
+    <div class="civ-right">
+      <div>
+        <p class="civ-fact">— Περπατούσε 8 χλμ κάθε πρωί — ο Κομφούκιος, αδιαλείπτως</p>
+        <p class="civ-fact">— Μουσική καθημερινά — ως ηθική και συναισθηματική καλλιέργεια</p>
+        <p class="civ-fact">— Χαρτογράφησε το συναίσθημα ως βιολογία: θλίψη=πνεύμονες, οργή=ήπαρ</p>
+        <p class="civ-fact">— Ακολουθούσε φυσικούς ρυθμούς — εποχιακή διατροφή, τακτικός ύπνος</p>
+      </div>
+      <div>
+        <div class="civ-survived">
+          <span>Αναπνευστικές τεχνικές &nbsp;·&nbsp; Βελονισμός &nbsp;·&nbsp; Ιατρική νου-σώματος</span>
+        </div>
+        <p class="civ-quote">&quot;Γιατί οι άνθρωποι σήμερα καταρρέουν στα πενήντα, ενώ οι αρχαίοι ζούσαν δραστήρια ως τα εκατό;&quot; — Huangdi Neijing, 250 π.Χ.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 18:30–20:30
+    ΣΚΡΙΠΤ: «Δύο χιλιάδες πεντακόσια χρόνια πριν. Η ίδια ερώτηση που κάνω εγώ κάθε μέρα.»
+    ΚΑΤΕΥΘΥΝΣΗ: Εκπληκτικό. Ζεστό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να αισθάνεται τη συνέχεια των ανθρώπινων αναζητήσεων.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 18 — THE CONVERGENCE -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="meander-band"></div>
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <div class="three-col" style="margin-bottom:48px;">
+      <div class="three-col-item">
+        <p class="serif-italic" style="font-size:48px; color:white; line-height:1.2;">Σωφροσύνη</p>
+        <p class="body-light" style="font-size:16px; color:var(--mid); margin-top:12px;">Ελλάδα</p>
+      </div>
+      <div class="three-col-item">
+        <p class="serif-italic" style="font-size:48px; color:white; line-height:1.2;">Memento Mori</p>
+        <p class="body-light" style="font-size:16px; color:var(--mid); margin-top:12px;">Ρώμη</p>
+      </div>
+      <div class="three-col-item">
+        <p class="serif-italic" style="font-size:44px; color:white; line-height:1.2;">養生 Yǎngshēng</p>
+        <p class="body-light" style="font-size:16px; color:var(--mid); margin-top:12px;">Κίνα</p>
+      </div>
+    </div>
+    <p class="serif-italic" style="font-size:36px; color:var(--mid); line-height:1.6; margin-bottom:24px;">Τρεις πολιτισμοί. Χιλιάδες μίλια και αιώνες μεταξύ τους.<br>Η ίδια διαπίστωση:</p>
+    <p class="serif-hero" style="font-size:44px; color:white; line-height:1.3;">Η μακροζωία δεν είναι η απουσία ασθένειας.<br>Είναι η παρουσία νοήματος.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 20:30–22:00
+    ΣΚΡΙΠΤ: «Τρεις πολιτισμοί. Ίδια απάντηση. Και εμείς τη χάσαμε πουθενά μεταξύ του Excel και του email.»
+    ΚΑΤΕΥΘΥΝΣΗ: Αυτό είναι κορύφωση. Αργό. Βαρύ. Σημαντικό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να φέρει στο μυαλό του τι «νόημα» σημαίνει για το ίδιο.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 19 — SECTION OPENER: THE KILLERS -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="danger-top-border"></div>
+  <div class="meander-band"></div>
+  <div class="ghost-numeral">IV</div>
+  <div class="section-opener-content" style="padding-top:20px;">
+    <p class="label-small" style="color:var(--mid); margin-bottom:20px;">ΕΝΟΤΗΤΑ 4 &nbsp;·&nbsp; 22:00 – 30:00</p>
+    <h2 class="serif-hero" style="font-size:72px; color:white; line-height:1.1; margin-bottom:24px;">Τι Σκοτώνει τον<br>Ηγέτη Σήμερα</h2>
+    <p class="body-light" style="font-size:24px; color:var(--red); margin-bottom:16px;">Οι πέντε σιωπηλοί δολοφόνοι</p>
+    <p class="body-light" style="font-size:22px; color:var(--mid);">Δεν αποτυγχάνεις στην ευεξία.<br>Επιτυγχάνεις στο να επιβιώνεις σε έναν κόσμο<br>που δεν σχεδιάστηκε για ανθρώπινη ακμή.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 22:00–22:30
+    ΣΚΡΙΠΤ: «Πέντε δολοφόνοι. Καθημερινά. Αόρατοι. Ξεκινάμε.»
+    ΚΑΤΕΥΘΥΝΣΗ: Αλλαγή ενέργειας — πιο επείγον, πιο κοφτό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό σε πλήρη εγρήγορση.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 20 — KILLER 1: HYPERCONNECTIVITY -->
+<!-- ============================================================ -->
+<section class="slide-light" style="position:relative;">
+  <div class="killer-border"></div>
+  <div class="killer-content">
+    <p class="label-small" style="color:var(--red); margin-bottom:16px;">ΔΟΛΟΦΟΝΟΣ 01</p>
+    <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-size:52px; color:var(--body-text); margin-bottom:20px; line-height:1.2;">Η υπερσυνδεσιμότητα κατήργησε την ανάκαμψη</h2>
+    <span class="badge">96 ελέγχοι κινητού / ημέρα</span>
+    <p class="body-text" style="font-size:24px; color:var(--body-text); max-width:700px; line-height:1.65; margin-bottom:24px;">Κάθε ειδοποίηση πυροδοτεί την ίδια κορτιζολική καταρράκτη με απειλή αρπακτικού. Δεν υπάρχει αρπακτικό. Δεν υπάρχει επίλυση. Η κορτιζόλη συσσωρεύεται — οδηγώντας σε αντίσταση ινσουλίνης, καταστέλλοντας τεστοστερόνη, συρρικνώνοντας τον ιππόκαμπο.</p>
+    <p style="font-family:'DM Sans',sans-serif; font-size:20px; font-weight:300; font-style:italic; color:var(--rich);">— Ο Σωκράτης είχε μία δύσκολη συνομιλία ημερησίως. Εσύ έχεις 96 μικρο-απειλές πριν το μεσημέρι.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 22:30–24:00
+    ΣΚΡΙΠΤ: «Ενενήντα έξι. Μετρήστε τα σήμερα. Εγγυώμαι ότι υποτιμάτε τον αριθμό.»
+    ΚΑΤΕΥΘΥΝΣΗ: Προσωπικό, άμεσο.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να αναγνωρίζει τη συμπεριφορά ως τοξική, όχι φιλόδοξη.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 21 — KILLER 2: SLEEP DEPRIVATION -->
+<!-- ============================================================ -->
+<section class="slide-light" style="position:relative;">
+  <div class="killer-border"></div>
+  <div class="killer-content">
+    <p class="label-small" style="color:var(--red); margin-bottom:16px;">ΔΟΛΟΦΟΝΟΣ 02</p>
+    <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-size:52px; color:var(--body-text); margin-bottom:20px; line-height:1.2;">Η στέρηση ύπνου μεταμφιέζεται ως φιλοδοξία</h2>
+    <span class="badge">6 ώρες = γνωστική βλάβη 24ώρου</span>
+    <p class="body-text" style="font-size:24px; color:var(--body-text); max-width:700px; line-height:1.65; margin-bottom:24px;">Έξι ώρες ύπνου παράγουν την ίδια γνωστική βλάβη με 24 ώρες αγρυπνίας. Ο προμετωπιαίος φλοιός — έδρα στρατηγικής, ηθικής και μακροπρόθεσμης κρίσης — υποβαθμίζεται πρώτος. Και το πιο σκληρό: όσο πιο εξαντλημένος, τόσο πιο ικανός νιώθεις.</p>
+    <p style="font-family:'DM Sans',sans-serif; font-size:20px; font-weight:300; font-style:italic; color:var(--rich);">— Ο Μάρκος Αυρήλιος κοιμόταν 8 ώρες. Ακόμα και στην εκστρατεία. Το αποκαλούσε προετοιμασία.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 24:00–25:30
+    ΣΚΡΙΠΤ: «Το πιο σκληρό: όσο πιο εξαντλημένος, τόσο πιο ικανός νιώθεις. Αυτό είναι το τέλειο έγκλημα.»
+    ΚΑΤΕΥΘΥΝΣΗ: Σοβαρό, ήρεμο.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να επαναδεί τον ύπνο ως στρατηγικό πλεονέκτημα.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 22 — KILLER 3: LONELINESS AT THE TOP -->
+<!-- ============================================================ -->
+<section class="slide-light" style="position:relative;">
+  <div class="killer-border"></div>
+  <div class="killer-content">
+    <p class="label-small" style="color:var(--red); margin-bottom:16px;">ΔΟΛΟΦΟΝΟΣ 03</p>
+    <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-size:52px; color:var(--body-text); margin-bottom:20px; line-height:1.2;">Η μοναξιά στην κορυφή</h2>
+    <span class="badge">Μελέτη Χάρβαρντ 85 ετών</span>
+    <p class="body-text" style="font-size:24px; color:var(--body-text); max-width:700px; line-height:1.65; margin-bottom:24px;">Ο ισχυρότερος προβλεπτικός παράγοντας υγείας, ευτυχίας και μακροζωίας: η ποιότητα των στενών σχέσεων. Όχι η περιουσία. Όχι η εκπαίδευση. Όχι η επιτυχία. Η μοναξιά της ηγεσίας μεταμφιέζεται ως δύναμη. Είναι παράγοντας καρδιαγγειακού κινδύνου.</p>
+    <p style="font-family:'DM Sans',sans-serif; font-size:20px; font-weight:300; font-style:italic; color:var(--rich);">— Ο Αριστοτέλης αφιέρωσε δύο ολόκληρα βιβλία στη φιλία. Όχι ως πολυτέλεια. Ως προϋπόθεση ανθρώπινης ακμής.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 25:30–27:00
+    ΣΚΡΙΠΤ: «Ογδόντα πέντε χρόνια μελέτη. Ο αριθμός ένα παράγοντας: οι σχέσεις. Όχι η φυσική άσκηση. Όχι η διατροφή. Οι σχέσεις.»
+    ΚΑΤΕΥΘΥΝΣΗ: Ζεστό αλλά σοβαρό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να αναθεωρεί τι «επένδυση» σημαίνει.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 23 — KILLER 4: SILENCE DEFICIT -->
+<!-- ============================================================ -->
+<section class="slide-light" style="position:relative;">
+  <div class="killer-border"></div>
+  <div class="killer-content">
+    <p class="label-small" style="color:var(--red); margin-bottom:16px;">ΔΟΛΟΦΟΝΟΣ 04</p>
+    <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-size:52px; color:var(--body-text); margin-bottom:20px; line-height:1.2;">Το έλλειμμα ησυχίας</h2>
+    <span class="badge">Default Mode Network</span>
+    <p class="body-text" style="font-size:24px; color:var(--body-text); max-width:700px; line-height:1.65; margin-bottom:24px;">Έχουμε εξαλείψει την πλήξη από τη σύγχρονη ζωή. Αλλά οι πιο ουσιαστικές λειτουργίες επισκευής του εγκεφάλου — ενοποίηση μνήμης, συναισθηματική επεξεργασία, δημιουργική ενόραση — συμβαίνουν σε ηρεμία. Εξάλειψε την ησυχία και εξαλείφεις τον βιολογικό μηχανισμό με τον οποίο δίνεις νόημα στη ζωή σου.</p>
+    <p style="font-family:'DM Sans',sans-serif; font-size:20px; font-weight:300; font-style:italic; color:var(--rich);">— Ο Μάρκος Αυρήλιος έγραφε κάθε πρωί. Όχι γιατί ήταν συγγραφέας. Γιατί ήξερε ότι μια αδιερεύνητη απόφαση είναι επικίνδυνη.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 27:00–28:30
+    ΣΚΡΙΠΤ: «Πότε ήταν η τελευταία φορά που καθήσατε με τον εαυτό σας χωρίς screen; Αυτό λέει πολλά.»
+    ΚΑΤΕΥΘΥΝΣΗ: Ρητορική ερώτηση. Αφήστε την να κάτσει.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να αναγνωρίζει την ανάγκη για προστατευμένη ησυχία.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 24 — KILLER 5: EXHAUSTION EQUATION -->
+<!-- ============================================================ -->
+<section class="slide-light" style="position:relative;">
+  <div class="killer-border"></div>
+  <div class="killer-content">
+    <p class="label-small" style="color:var(--red); margin-bottom:16px;">ΔΟΛΟΦΟΝΟΣ 05</p>
+    <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-size:52px; color:var(--body-text); margin-bottom:20px; line-height:1.2;">Η εξίσωση της εξάντλησης</h2>
+    <span class="badge">65% → 0% αναστολή ποινής</span>
+    <p class="body-text" style="font-size:24px; color:var(--body-text); max-width:700px; line-height:1.65; margin-bottom:24px;">Μπερδεύουμε την απόδοση με την εξάντληση. Η μελέτη των Ισραηλινών δικαστών: ίδιος δικαστής, ίδιος νόμος, εντελώς διαφορετικά αποτελέσματα βάσει μόνο γνωστικής εξάντλησης. Οι αποφάσεις που μετανιώνεις πάρθηκαν σχεδόν πάντα στο τέλος της πιο μεγάλης μέρας σου.</p>
+    <p style="font-family:'DM Sans',sans-serif; font-size:20px; font-weight:300; font-style:italic; color:var(--rich);">— Ο γιατρός του Κίτρινου Αυτοκράτορα έγραψε το 250 π.Χ.: «Οι άνθρωποι σήμερα εξαντλούν το Qi τους πριν μπορέσει να αναπληρωθεί.»</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 28:30–30:00
+    ΣΚΡΙΠΤ: «Ποιες αποφάσεις μετανιώνετε; Πότε τις πήρατε; Στοιχηματίζω ότι ήταν μετά τις 6 μμ.»
+    ΚΑΤΕΥΘΥΝΣΗ: Στοχαστικό. Ήρεμο. Ανοίγει χώρο.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να έχει πλήρη εικόνα και των πέντε δολοφόνων.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 25 — THE ARGUMENT -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="danger-top-border"></div>
+  <div class="meander-band"></div>
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <p class="label-small" style="color:var(--red); margin-bottom:32px; letter-spacing:0.15em;">ΤΟ ΕΠΙΧΕΙΡΗΜΑ ΣΕ ΜΙΑ ΠΡΟΤΑΣΗ</p>
+    <blockquote class="serif-italic" style="font-size:48px; color:white; line-height:1.4; max-width:900px; margin-bottom:8px;">«Έχουμε χτίσει έναν πολιτισμό που επιβραβεύει<br>τις συμπεριφορές που καταστρέφουν<br>το βιολογικό υπόστρωμα της ηγεσίας —»</blockquote>
+    <p class="serif-italic" style="font-size:48px; color:var(--bright); margin-bottom:40px; line-height:1.4;">«και το αποκαλούμε επιτυχία.»</p>
+    <p style="font-family:'DM Sans',sans-serif; font-size:18px; font-weight:300; color:rgba(159,225,203,0.7); font-style:italic;">— Δρ. Σαμόνε Ζαράμπι</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 30:00–31:00
+    ΣΚΡΙΠΤ: Διαβάστε την παράθεση αργά. Μια φορά. Χωρίς σχόλιο.
+    ΚΑΤΕΥΘΥΝΣΗ: Στοχαστικό. Αφήστε τη σιωπή.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να νιώσει το βάρος της πρότασης.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 26 — SECTION OPENER: REDEFINITION -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="meander-band"></div>
+  <div class="ghost-numeral">V</div>
+  <div class="section-opener-content">
+    <p class="label-small" style="color:var(--mid); margin-bottom:20px;">ΕΝΟΤΗΤΑ 5 &nbsp;·&nbsp; 30:00 – 36:00</p>
+    <h2 class="serif-hero" style="font-size:72px; color:white; line-height:1.1; margin-bottom:24px;">Ο Επαναορισμός</h2>
+    <p class="body-light" style="font-size:24px; color:var(--mid);">Νέα γλώσσα για μακροζωία,<br>ευεξία και ηγεσία.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 31:00–31:30
+    ΣΚΡΙΠΤ: «Αν αυτό είναι το πρόβλημα — ποια είναι η νέα γλώσσα;»
+    ΚΑΤΕΥΘΥΝΣΗ: Αλλαγή ενέργειας — από διάγνωση σε δυνατότητα.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό σε προσδοκία για λύση.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 27 — REDEFINE LONGEVITY -->
+<!-- ============================================================ -->
+<section class="slide-light">
+  <h2 style="font-family:'DM Sans',sans-serif; font-size:32px; font-weight:600; color:var(--body-text); margin-bottom:48px; text-align:center;">Επαναορισμός: Μακροζωία</h2>
+  <div class="two-col" style="align-items:stretch; flex:1;">
+    <div class="two-col-left" style="display:flex; flex-direction:column; justify-content:center; padding-right:40px;">
+      <p class="body-text strike" style="font-size:18px; color:var(--secondary);">Μακροζωία: να ζεις περισσότερο</p>
+      <p class="body-light" style="font-size:16px; color:var(--secondary); margin-top:8px;">(η παλιά ορολογία)</p>
+    </div>
+    <div class="col-divider"></div>
+    <div class="two-col-right" style="display:flex; flex-direction:column; justify-content:center; padding-left:40px;">
+      <blockquote class="serif-italic" style="font-size:36px; color:var(--rich); line-height:1.4; margin-bottom:24px;">«Μακροζωία δεν είναι πόσο ζεις.<br>Είναι η ποιότητα της παρουσίας σου<br>μέσα στη ζωή σου.»</blockquote>
+      <p class="body-text" style="font-size:22px; color:var(--body-text); line-height:1.65;">Να είσαι οξυδερκής στα 60, όχι απλώς ζωντανός.<br>Τα παιδιά σου να σε αναγνωρίζουν στο τραπέζι.<br>Να φέρνεις τον καλύτερό σου εαυτό στα δυσκολότερα προβλήματα.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 31:30–33:00
+    ΣΚΡΙΠΤ: «Όταν λέω μακροζωία, δεν μιλώ για αριθμούς. Μιλώ για παρουσία.»
+    ΚΑΤΕΥΘΥΝΣΗ: Αργό, ζεστό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να επανορίσει τι στοχεύει.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 28 — EUDAIMONIA -->
+<!-- ============================================================ -->
+<section class="slide-light">
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <p class="label-small" style="color:var(--rich); margin-bottom:24px;">ΑΡΙΣΤΟΤΕΛΗΣ &nbsp;·&nbsp; ΕΥΔΑΙΜΟΝΙΑ</p>
+    <h2 class="serif-italic" style="font-size:56px; color:var(--deep); line-height:1.2; margin-bottom:32px;">Όχι ευτυχία.<br>Ακμή.</h2>
+    <hr style="border:none; border-top:1px solid var(--border); width:60px; margin:0 auto 32px;">
+    <p class="body-text" style="font-size:24px; color:var(--body-text); max-width:700px; line-height:1.65; text-align:center; margin-bottom:40px;">Η βαθιά, ήρεμη ικανοποίηση μιας ζωής που ζείται<br>σε ευθυγράμμιση με τις αξίες σου.<br><br>Η ηδονιστική ευτυχία έχει οροφή — και γρήγορα συνηθίζεται.<br>Η ευδαιμονία — νόημα, σκοπός, ανάπτυξη — δεν σταματά ποτέ να συσσωρεύεται.</p>
+    <p class="serif-italic" style="font-size:28px; color:var(--rich); line-height:1.5;">«Η ικανοποίηση δεν είναι ο εχθρός της φιλοδοξίας.<br>Είναι αυτό που κάνει τη βιώσιμη φιλοδοξία δυνατή.»</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 33:00–34:30
+    ΣΚΡΙΠΤ: «Ευτυχία και ακμή. Δύο εντελώς διαφορετικά πράγματα. Ο Αριστοτέλης ήξερε.»
+    ΚΑΤΕΥΘΥΝΣΗ: Φιλοσοφικό, αλλά πρακτικό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να αρχίζει να σκέφτεται τι ακμή σημαίνει για αυτό.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 29 — THE BODY KEEPS SCORE (Dark) -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="meander-band"></div>
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <blockquote class="serif-italic" style="font-size:56px; color:white; line-height:1.3; margin-bottom:48px; max-width:800px;">«Το σώμα κρατά τα αρχεία<br>των επιλογών σου.»</blockquote>
+    <p class="body-light" style="font-size:24px; color:var(--mid); margin-bottom:40px;">Όχι μόνο τι τρως.<br>Τι νιώθεις. Ποιον αγαπάς. Τι υπερασπίζεσαι.</p>
+    <hr style="border:none; border-top:1px solid rgba(255,255,255,0.15); width:200px; margin:0 auto 40px;">
+    <p class="body-text" style="font-size:20px; color:rgba(159,225,203,0.8); line-height:2;">Έλληνες: το αποκάλεσαν ψυχή<br>Ρωμαίοι: αρετή<br>Κινεζική ιατρική: Qi<br>Εγώ: η βιολογική σου αλήθεια</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 34:30–36:00
+    ΣΚΡΙΠΤ: «Το σώμα δεν ξεχνά. Κρατά αρχεία. Κάθε απόφαση, κάθε σχέση, κάθε πράγμα που υπερασπίστηκες ή δεν υπερασπίστηκες.»
+    ΚΑΤΕΥΘΥΝΣΗ: Αυτό είναι η βαθύτερη αλήθεια. Αφήστε το να κατεβεί.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό συνδέει συναισθηματική ζωή με βιολογία.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 30 — SECTION OPENER: THE CLOSE -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="meander-band"></div>
+  <div class="ghost-numeral">VI</div>
+  <div class="section-opener-content">
+    <p class="label-small" style="color:var(--mid); margin-bottom:20px;">ΕΝΟΤΗΤΑ 6 &nbsp;·&nbsp; 36:00 – 40:00</p>
+    <h2 class="serif-hero" style="font-size:72px; color:white; line-height:1.1; margin-bottom:24px;">Το Κλείσιμο</h2>
+    <p class="body-light" style="font-size:24px; color:var(--mid);">Η ερώτηση που θα πάρουν σπίτι τους.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 36:00–36:30
+    ΣΚΡΙΠΤ: «Ένα ταξίδι. Τρεις χιλιάδες χρόνια πίσω. Και μετά πίσω εδώ.»
+    ΚΑΤΕΥΘΥΝΣΗ: Ήρεμο. Στοχαστικό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό σε ήρεμη, στοχαστική κατάσταση.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 31 — RETURN TO ATHENS -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="meander-band"></div>
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <p class="serif-italic" style="font-size:40px; color:white; line-height:1.7; margin-bottom:40px;">Τρεις χιλιάδες χρόνια πριν,<br>ένας άντρας στην Αθήνα<br>περπατούσε ξυπόλητος στον πρωινό ήλιο.</p>
+    <p class="body-light" style="font-size:22px; color:var(--mid); margin-bottom:32px;">Έτρωγε τροφή που μεγάλωνε κοντά στο σπίτι του.<br>Συζητούσε με πάθος για το νόημα μιας καλής ζωής.</p>
+    <p class="body-text" style="font-size:20px; color:var(--bright);">Το αποκαλούσε φιλοσοφία.<br>Εμείς το συσκευάσαμε ως συμπλήρωμα.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 36:30–38:00
+    ΣΚΡΙΠΤ: «Συσκεύασα ως συμπλήρωμα.» Παύση. «Ήταν πάντα εδώ.»
+    ΚΑΤΕΥΘΥΝΣΗ: Ήρεμο χιούμορ. Ζεστό. Μη ειρωνικό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να γελάσει ήπια — και να αναγνωρίσει την αλήθεια.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 32 — THE FIVE WORDS -->
+<!-- ============================================================ -->
+<section class="slide-dark" id="slide-32">
+  <!-- No meander on this slide -->
+  <div class="five-words" style="height:100%; width:100%;">
+    <p class="word" style="color:white;">Κίνησε.</p>
+    <p class="word" style="color:var(--bright);">Συνδέσου.</p>
+    <p class="word" style="color:white;">Αναπαύσου.</p>
+    <p class="word" style="color:var(--bright);">Σκέψου.</p>
+    <p class="word" style="color:white;">Νιώσε.</p>
+    <p class="body-light" style="font-size:22px; color:rgba(159,225,203,0.8); margin-top:40px; text-align:center;">Ζήσε με αρκετή ησυχία για να ξέρεις τι έχει σημασία.</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 38:00–39:30
+    ΣΚΡΙΠΤ: Κάθε λέξη είναι η δική της πλήρης ανάσα. Πλήρης παύση μεταξύ κάθε λέξης. Μην βιαστείς.
+    ΚΑΤΕΥΘΥΝΣΗ: Μην βιαστείς. Αυτή είναι η πιο σημαντική σελίδα.
+    ΠΡΟΟΡΙΣΜΟΣ: Κάθε λέξη να προσγειωθεί ξεχωριστά.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 33 — THE FINAL QUESTION -->
+<!-- ============================================================ -->
+<section class="slide-dark" id="slide-33">
+  <!-- No meander on this slide -->
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <p class="body-text" style="font-size:26px; color:white; margin-bottom:32px;">Είστε ηγέτες.<br>Θα διαμορφώσετε επιχειρήσεις, οικογένειες, κοινότητες.</p>
+    <p class="body-light" style="font-size:24px; color:var(--mid); margin-bottom:40px;">Η ερώτηση δεν είναι πόσο καιρό θα ηγείστε.</p>
+    <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-style:italic; font-size:72px; color:var(--bright); line-height:1.2;">Πόσο ζωντανοί<br>θα είστε, ενώ<br>το κάνετε;</h2>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 39:30–40:00
+    ΣΚΡΙΠΤ: Σταματήστε μετά από αυτή τη σελίδα. Πέντε πλήρη δευτερόλεπτα. Μετά: «Ευχαριστώ.» Τίποτε άλλο.
+    ΚΑΤΕΥΘΥΝΣΗ: Μη γεμίσετε τη σιωπή. Η σιωπή είναι η απάντηση.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να φέρει την ερώτηση σπίτι.
+  </aside>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 34 — CONTACT -->
+<!-- ============================================================ -->
+<section class="slide-dark">
+  <div class="meander-band-top"></div>
+  <div class="meander-band"></div>
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <h2 class="serif-hero" style="font-size:52px; color:white; margin-bottom:8px;">Dr. Samone Zarabi</h2>
+    <p class="body-text" style="font-size:22px; color:var(--mid); margin-bottom:32px;">Ιατρός &nbsp;·&nbsp; Medicine &amp; Longevity &nbsp;·&nbsp; L.I.F.E. by Dr. Zarabi</p>
+    <hr style="border:none; border-top:1px solid rgba(255,255,255,0.15); width:120px; margin:0 auto 32px;">
+    <p class="body-light" style="font-size:20px; color:var(--bright); margin-bottom:8px; line-height:2;">mylifebydrzarabi.com<br>healthscaled.com</p>
+    <p class="body-light" style="font-size:18px; color:rgba(159,225,203,0.6); margin-top:40px;">BNI Leadership Day &nbsp;·&nbsp; Amaronda Resort &amp; Spa &nbsp;·&nbsp; 4 Ιουλίου 2025</p>
+    <p class="serif-italic" style="font-size:24px; color:rgba(159,225,203,0.5); margin-top:24px;">&quot;Η αρχιτεκτονική της ευδαιμονίας.&quot;</p>
+  </div>
+  <aside class="notes">
+    ΧΡΟΝΟΣ: 40:00+
+    ΣΚΡΙΠΤ: Ανοικτό για ερωτήσεις. Η κάρτα επικοινωνίας είναι εδώ.
+    ΚΑΤΕΥΘΥΝΣΗ: Ήρεμο, ανοικτό.
+    ΠΡΟΟΡΙΣΜΟΣ: Κοινό να έχει πληροφορίες επικοινωνίας.
+  </aside>
+</section>
+
+</div><!-- .slides -->
+</div><!-- .reveal -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+Reveal.initialize({
+  transition: 'fade',
+  transitionSpeed: 'slow',
+  backgroundTransition: 'fade',
+  controls: false,
+  progress: false,
+  hash: true,
+  slideNumber: false,
+  overview: true,
+  width: 1920,
+  height: 1080,
+  margin: 0,
+  minScale: 0.1,
+  maxScale: 2.0,
+});
+
+// Count-up animation for stat slides
+function animateCountUp(el) {
+  const target = parseInt(el.getAttribute('data-target'), 10);
+  const duration = 800;
+  const start = performance.now();
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    // Ease out cubic
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(eased * target);
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      el.textContent = target;
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+// Trigger count-up when slide becomes active
+Reveal.on('slidechanged', function(event) {
+  const slide = event.currentSlide;
+  const targets = slide.querySelectorAll('.countup-target');
+  targets.forEach(function(el) {
+    el.textContent = '0';
+    animateCountUp(el);
+  });
+});
+
+// Also trigger on initial slide if it has countup targets
+(function() {
+  const current = Reveal.getCurrentSlide();
+  if (current) {
+    const targets = current.querySelectorAll('.countup-target');
+    targets.forEach(function(el) {
+      animateCountUp(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
