@@ -8,7 +8,8 @@ Materials for the follow-up email to Αιμιλία Στελιαρου (CHRO, Al
 |---|---|
 | `email-draft.md` | The explanatory email, in English and Greek, with a pre-send checklist. |
 | `Allwyn_Sample_Questions_EL_EN.docx` | Curated sample of 22 (of 55+) assessment items, Greek + English, framed around Allwyn's five transformation pressure points. Attach to the email. |
-| `Sample_Workforce_Report_Anonymised.pdf` | The sample client report, verified and further anonymised. Attach to the email. |
+| `Sample_Workforce_Report_Anonymised.pdf` | The sample client report — fully redesigned (professional layout, 19 pages, A4) and anonymised. Attach to the email. |
+| `report-source.html` | Editable HTML source of the redesigned report. Re-render to PDF via headless Chromium after edits. |
 
 ## Question selection rationale
 
@@ -21,6 +22,14 @@ Items were chosen to mirror the five pressure points from the pitch deck:
 5. **Engagement gap** → "proud to work here", "I understand how I contribute to the goals".
 
 Deliberately **excluded** from the sample (kept in the full instrument): the retaliation item ("Δεν υπάρχουν αντίποινα όταν κάποιος μιλά") and the grievance-process items — accurate instruments, but confrontational as a first impression for HR; better introduced in the scoping session.
+
+## Report redesign (v2)
+
+The original Google-Docs export was rebuilt from scratch as a designed document: light A4 layout, navy/teal
+brand system, consistent status chips (● Healthy / ◆ Watch / ▲ Risk — symbol + word, never colour alone),
+executive scorecard, tinted diagnostic heatmap, ROI stat tiles, phase timeline, page numbers, and running
+confidential footer. Content is unchanged from the original report; respondent counts and pricing are masked.
+The two dashboard graphics (command snapshot, LIFE Wheel) are carried over from the original.
 
 ## Anonymisation verification of the sample report
 
