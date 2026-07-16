@@ -17,13 +17,13 @@ Thank you again for the time you and your team gave me — and for the openness 
 
 The attached document contains a representative extract — 22 of the 55+ items — from our workforce assessment instrument, in Greek with English translations. It covers six domains: psychological safety, workload and pace, communication and fairness, engagement, wellbeing support, and organisational diagnostics (role clarity, priority churn, cross-team friction, mental fatigue — the specific signals of a post-merger period). Completion takes 8–10 minutes, participation is fully anonymous, and results are only ever reported at aggregate and team level with a minimum group-size threshold. The process is GDPR-aligned.
 
-The questionnaire is one input among several. It is complemented by the LIFE Wheel — a 12-dimension individual lifestyle profile covering sleep, stress, nutrition, energy and focus — and by your operational data (turnover, absenteeism, benefit utilisation). This is what makes the output a clinical assessment of the organisation rather than an opinion survey.
+The questionnaire is one input among several. It is complemented by the LIFE Wheel — a 12-dimension individual lifestyle profile covering sleep, stress, nutrition, energy and focus — and by your operational data (turnover, absenteeism, benefit utilisation). This is what makes the output a KPI-level diagnostic of the organisation rather than an opinion survey.
 
 **2. How we work**
 
 Three steps, over twelve months, measurable at every stage:
 
-- **Measure.** A physician-led diagnostic baseline mapping stress, cognitive load and health risk — team by team, manager by manager. You receive an executive brief with actionable findings within 30 days of launch.
+- **Measure.** A diagnostic baseline of the KPIs that drive organisational performance — engagement, retention risk, workload sustainability, psychological safety, benefit utilisation — mapped team by team, manager by manager. You receive an executive brief with actionable findings within 30 days of launch.
 - **Rebuild.** Targeted interventions deployed to the teams the reorganisation has hit hardest: role clarity, resilience, psychological safety, energy and recovery — built into the workday, not added on top of it.
 - **Protect.** Dedicated clinical attention to the leadership tier carrying the integration — their health, energy and decision-making capacity.
 
@@ -60,13 +60,13 @@ mylifebydrzarabi.com · healthscaled.com
 
 Το συνημμένο περιλαμβάνει αντιπροσωπευτικό απόσπασμα — 22 από τις 55+ ερωτήσεις — του εργαλείου αξιολόγησης, στα ελληνικά με αγγλική μετάφραση. Καλύπτει έξι θεματικές: ψυχολογική ασφάλεια, φόρτο και ρυθμό εργασίας, επικοινωνία και δίκαιη μεταχείριση, δέσμευση, υποστήριξη ευεξίας και οργανωσιακά διαγνωστικά (σαφήνεια ρόλων, αλλαγές προτεραιοτήτων, διατμηματικές τριβές, πνευματική κόπωση — δηλαδή τα χαρακτηριστικά σήματα μιας περιόδου συγχώνευσης). Η συμπλήρωση διαρκεί 8–10 λεπτά, η συμμετοχή είναι πλήρως ανώνυμη και τα αποτελέσματα αναφέρονται μόνο συγκεντρωτικά και ανά ομάδα, με ελάχιστο όριο μεγέθους ομάδας. Η διαδικασία είναι πλήρως εναρμονισμένη με τον GDPR.
 
-Το ερωτηματολόγιο είναι ένα από τα εργαλεία μας. Συμπληρώνεται από το LIFE Wheel — προφίλ 12 διαστάσεων τρόπου ζωής (ύπνος, στρες, διατροφή, ενέργεια, συγκέντρωση) — και από τα λειτουργικά σας δεδομένα (αποχωρήσεις, απουσίες, αξιοποίηση παροχών). Αυτό μετατρέπει το αποτέλεσμα σε κλινική αξιολόγηση του οργανισμού και όχι σε απλή έρευνα γνώμης.
+Το ερωτηματολόγιο είναι ένα από τα εργαλεία μας. Συμπληρώνεται από το LIFE Wheel — προφίλ 12 διαστάσεων τρόπου ζωής (ύπνος, στρες, διατροφή, ενέργεια, συγκέντρωση) — και από τα λειτουργικά σας δεδομένα (αποχωρήσεις, απουσίες, αξιοποίηση παροχών). Αυτό μετατρέπει το αποτέλεσμα σε διαγνωστική αποτύπωση των KPIs του οργανισμού και όχι σε απλή έρευνα γνώμης.
 
 **2. Πώς εργαζόμαστε**
 
 Τρία βήματα, σε ορίζοντα δώδεκα μηνών, μετρήσιμα σε κάθε στάδιο:
 
-- **Μέτρηση.** Ιατρικά καθοδηγούμενη διαγνωστική αποτύπωση του στρες, του γνωστικού φόρτου και του κινδύνου υγείας — ανά ομάδα και ανά manager. Λαμβάνετε executive brief με αξιοποιήσιμα ευρήματα εντός 30 ημερών από την έναρξη.
+- **Μέτρηση.** Διαγνωστική αποτύπωση των δεικτών (KPIs) που καθορίζουν την οργανωσιακή απόδοση — δέσμευση, κίνδυνος αποχωρήσεων, βιωσιμότητα φόρτου εργασίας, ψυχολογική ασφάλεια, αξιοποίηση παροχών — ανά ομάδα και ανά manager. Λαμβάνετε executive brief με αξιοποιήσιμα ευρήματα εντός 30 ημερών από την έναρξη.
 - **Ανασυγκρότηση.** Στοχευμένες παρεμβάσεις στις ομάδες που έχει επιβαρύνει περισσότερο η αναδιοργάνωση: σαφήνεια ρόλων, ανθεκτικότητα, ψυχολογική ασφάλεια, ενέργεια και αποκατάσταση — ενσωματωμένες στην εργάσιμη ημέρα, όχι επιπλέον αυτής.
 - **Προστασία.** Ειδική κλινική φροντίδα για την ηγετική ομάδα που «σηκώνει» την ενοποίηση — υγεία, ενέργεια και ικανότητα λήψης αποφάσεων.
 
